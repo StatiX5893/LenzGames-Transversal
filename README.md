@@ -9,7 +9,7 @@ Tienda de videojuegos desarrollada para BDY1103, Taller de Base de Datos. MongoD
 | [docs/LENZ_Games_Informe_Transversal.docx](docs/LENZ_Games_Informe_Transversal.docx) | Informe final con el anexo transversal y las evidencias originales. |
 | [docs/LENZ_Games_Presentacion_Transversal.pptx](docs/LENZ_Games_Presentacion_Transversal.pptx) | Presentación final con notas para la exposición. |
 | [sql/LENZGAMES_TRANSVERSAL.sql](sql/LENZGAMES_TRANSVERSAL.sql) | Instalación de Oracle, datos de ejemplo, código PL/SQL y pruebas. |
-| [LenzGamesNOSQL/](LenzGamesNOSQL/) | Aplicación web, modelos de MongoDB, datos iniciales y conexión a Oracle. |
+| [LenzGames/](LenzGames/) | Aplicación web, modelos de MongoDB, datos iniciales y conexión a Oracle. |
 
 ## 1. Preparar el entorno
 
@@ -32,12 +32,12 @@ Verifica que el servidor de MongoDB esté en ejecución. En Compass, abre una co
 Desde la raíz del repositorio, ejecuta:
 
 ```powershell
-cd .\LenzGamesNOSQL
+cd .\LenzGames
 npm.cmd ci
 if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -Destination .env }
 ```
 
-Abre el archivo `LenzGamesNOSQL/.env` en VS Code. Guarda la configuración con los valores de tu equipo.
+Abre el archivo `LenzGames/.env` en VS Code. Guarda la configuración con los valores de tu equipo.
 
 | Variable | Valor |
 | --- | --- |
@@ -166,7 +166,7 @@ Consulta nuevamente para confirmar que el total vuelve a **$185.000 CLP**. Para 
 
 | Síntoma | Qué revisar |
 | --- | --- |
-| `npm ci` no encuentra `package.json`. | En la terminal entra a `LenzGamesNOSQL`. |
+| `npm ci` no encuentra `package.json`. | En la terminal entra a `LenzGames`. |
 | La tienda abre y el catálogo está vacío. | Revisa la conexión a MongoDB y el nombre de base en `MONGO_URI`. Si es una base nueva, ejecuta el seed allí. |
 | El panel vuelve a pedir acceso. | Usa `ADMIN_PASSWORD`. Si reiniciaste el servidor, inicia sesión de nuevo. |
 | El panel recibe un error al consultar Oracle. | Revisa las variables `ORACLE_…`, confirma el servicio desde SQL Developer y verifica que el package y su cuerpo estén en estado `VALID`. |
