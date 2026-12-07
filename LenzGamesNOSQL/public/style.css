@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=DM+Sans:wght@400;500&display=swap');
+
+body { background: #0D1230; color: #EEF2FF; font-family: 'DM Sans', sans-serif; }
+.navbar { background: #141A40; border-bottom: 2px solid #3FE0EA; }
+.logo { font-family: 'Chakra Petch', sans-serif; font-weight: 700; letter-spacing: 2px; color: #EEF2FF; }
+.logo span { color: #3FE0EA; }
+h5 { font-family: 'Chakra Petch', sans-serif; color: #3FE0EA; }
+.card { background: #1B2352; border: 1px solid #2B3672; }
+.table { --bs-table-bg: transparent; }
+.filtro { max-width: 240px; }
+.badge-plat { background: #2B3672; color: #EEF2FF; margin-right: 4px; }
+.table td.stock-bajo { color: #FF6FAE; font-weight: 700; }
+.btn-info { background: #3FE0EA; border-color: #3FE0EA; color: #0D1230; font-weight: 600; }
+.kpi { background: #141A40; border-left: 4px solid #3FE0EA; border-radius: 8px; padding: 10px 16px; min-width: 160px; }
+.kpi strong { display: block; font-family: 'Chakra Petch', sans-serif; font-size: 1.1rem; }
+
+/* ===== Panel ===== */
+.mini-portada { width: 32px; height: 42px; object-fit: cover; border-radius: 4px; margin-right: 8px; vertical-align: middle; }
+
+/* ===== Tienda ===== */
+.hero { padding: 48px 0 32px; background: linear-gradient(180deg, #141A40, #0D1230); }
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+
+.chip { background: #1B2352; color: #EEF2FF; border: 1px solid #2B3672; border-radius: 999px; padding: 6px 16px; font-size: .9rem; }
+.chip:hover { border-color: #3FE0EA; }
+.chip.activa { background: #3FE0EA; color: #0D1230; border-color: #3FE0EA; font-weight: 600; }
+
+.game-card { background: #1B2352; border: 1px solid #2B3672; border-radius: 12px; overflow: hidden; cursor: pointer; height: 100%; transition: transform .15s, border-color .15s; }
+.game-card:hover { transform: translateY(-4px); border-color: #3FE0EA; }
+.game-title { font-family: 'Chakra Petch', sans-serif; font-size: 1.1rem; margin-bottom: 8px; }
+
+/* Portada sin imagen: degradado + ícono */
+.cover { position: relative; height: 140px; display: flex; align-items: center; justify-content: center; }
+.cover-grande { height: 160px; border-radius: 10px; }
+.cover-icon { font-size: 3rem; }
+.cover-cat { position: absolute; bottom: 8px; left: 10px; font-size: .75rem; background: rgba(13,18,48,.7); padding: 2px 8px; border-radius: 6px; }
+.cover-oferta { position: absolute; top: 8px; right: 10px; font-size: .75rem; font-weight: 700; background: #FF6FAE; color: #0D1230; padding: 2px 8px; border-radius: 6px; }
+.cover-Aventura   { background: linear-gradient(135deg, #1f7a5c, #3FE0EA); }
+.cover-Deportes   { background: linear-gradient(135deg, #2a5bd7, #6fa8ff); }
+.cover-Carreras   { background: linear-gradient(135deg, #c2410c, #fbbf24); }
+.cover-Acción     { background: linear-gradient(135deg, #9f1239, #FF6FAE); }
+.cover-Estrategia { background: linear-gradient(135deg, #5b21b6, #a78bfa); }
+
+/* Portada con imagen */
+.cover.con-imagen { height: auto; aspect-ratio: 3 / 4; background: #0D1230; overflow: hidden; }
+.cover.con-imagen img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.game-card:hover .cover.con-imagen img { transform: scale(1.04); }
+.cover.con-imagen .cover-cat { display: none; }   /* la portada ya muestra la categoría */
+.cover-grande.con-imagen { max-width: 240px; margin-left: auto; margin-right: auto; }
+
+.precio { font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 1.25rem; color: #3FE0EA; }
+.estado { font-size: .8rem; font-weight: 600; }
+.estado.disponible { color: #4ade80; }
+.estado.ultimas { color: #FF6FAE; }
+.estado.agotado { color: #8b93b8; }
+.seccion { font-family: 'Chakra Petch', sans-serif; color: #3FE0EA; }
+
+.modal-content { background: #1B2352; border: 1px solid #2B3672; }
+.modal-title { font-family: 'Chakra Petch', sans-serif; }
+
+/* ===== Carrito ===== */
+.burbuja { position: absolute; top: -6px; right: -8px; background: #FF6FAE; color: #0D1230; }
+.offcanvas { background: #141A40; border-left: 1px solid #2B3672; }
+.item-carrito { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #2B3672; }
+.item-carrito img, .item-icono { width: 56px; height: 74px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+.item-icono { display: flex; align-items: center; justify-content: center; background: #1B2352; font-size: 1.6rem; }
+.resumen { background: #141A40; border-radius: 8px; padding: 12px; }
+.codigo { font-family: 'Chakra Petch', sans-serif; font-size: 1.8rem; color: #3FE0EA; letter-spacing: 2px; }
+.game-card { display: flex; flex-direction: column; }
+.aviso { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 2000; background: #3FE0EA; color: #0D1230; font-weight: 600; padding: 10px 20px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+
+/* ===== Panel: login y pedidos ===== */
+.login-box { max-width: 380px; margin: 80px auto; padding: 0 16px; }
+.nav-tabs .nav-link { color: #8b93b8; }
+.nav-tabs .nav-link.active { color: #3FE0EA; background: #1B2352; border-color: #2B3672 #2B3672 #1B2352; }
+.select-estado { max-width: 140px; font-weight: 600; }
+.estado-Pendiente { color: #fbbf24 !important; }
+.estado-Pagado    { color: #3FE0EA !important; }
+.estado-Enviado   { color: #a78bfa !important; }
+.estado-Entregado { color: #4ade80 !important; }
+.estado-Cancelado { color: #8b93b8 !important; }
+.badge.estado-Pendiente, .badge.estado-Pagado, .badge.estado-Enviado, .badge.estado-Entregado, .badge.estado-Cancelado { background: #141A40; border: 1px solid currentColor; }

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LENZ Games · Tienda</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar px-4">
+    <span class="navbar-brand logo">LENZ <span>GAMES</span></span>
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modalSeguimiento">Mi pedido</button>
+      <button class="btn btn-sm btn-info position-relative" data-bs-toggle="offcanvas" data-bs-target="#carrito">
+        🛒 Carrito
+        <span id="contadorCarrito" class="badge rounded-pill burbuja d-none">0</span>
+      </button>
+      <a href="/panel" class="btn btn-sm btn-outline-info">⚙ Panel</a>
+    </div>
+  </nav>
+
+  <!-- Portada -->
+  <header class="hero px-4">
+    <h1 class="logo">Tu próxima <span>partida</span> empieza aquí</h1>
+    <p class="text-secondary mb-0">Explora nuestro catálogo de videojuegos para PC y consolas.</p>
+  </header>
+
+  <main class="container-fluid px-4 py-4">
+    <div id="aviso" class="aviso d-none"></div>
+
+    <!-- Filtros -->
+    <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+      <input id="buscar" class="form-control filtro" placeholder="Buscar juego...">
+      <select id="filtroPlataforma" class="form-select filtro">
+        <option value="">Todas las plataformas</option>
+        <option>PC</option>
+        <option>PS5</option>
+        <option>Xbox Series</option>
+        <option>Switch</option>
+      </select>
+      <span id="contador" class="text-secondary small ms-auto"></span>
+    </div>
+
+    <div id="categorias" class="d-flex flex-wrap gap-2 mb-4">
+      <button class="chip activa" data-cat="">Todas</button>
+      <button class="chip" data-cat="Aventura">Aventura</button>
+      <button class="chip" data-cat="Deportes">Deportes</button>
+      <button class="chip" data-cat="Carreras">Carreras</button>
+      <button class="chip" data-cat="Acción">Acción</button>
+      <button class="chip" data-cat="Estrategia">Estrategia</button>
+    </div>
+
+    <!-- Tarjetas de juegos -->
+    <div id="catalogo" class="row g-4"></div>
+  </main>
+
+  <!-- Carrito (panel lateral) -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="carrito">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Tu carrito</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="itemsCarrito" class="flex-grow-1"></div>
+      <div class="border-top pt-3 mt-3">
+        <div class="d-flex justify-content-between mb-3">
+          <span>Total</span>
+          <span id="totalCarrito" class="precio">$0</span>
+        </div>
+        <button id="btnComprar" class="btn btn-info w-100" disabled>Finalizar compra</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detalle del juego -->
+  <div class="modal fade" id="modalJuego" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitulo"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="modalCuerpo"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout: datos del cliente -->
+  <div class="modal fade" id="modalCheckout" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Finalizar compra</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Paso 1: formulario -->
+          <form id="formCheckout">
+            <div id="resumenCheckout" class="resumen mb-3"></div>
+
+            <label class="form-label" for="cNombre">Nombre completo</label>
+            <input id="cNombre" class="form-control" required maxlength="80">
+
+            <label class="form-label mt-2" for="cEmail">Correo</label>
+            <input id="cEmail" type="email" class="form-control" required>
+
+            <label class="form-label mt-2" for="cTelefono">Teléfono (opcional)</label>
+            <input id="cTelefono" class="form-control" maxlength="20" placeholder="+56 9 1234 5678">
+
+            <label class="form-label mt-2" for="cDireccion">Dirección de envío</label>
+            <input id="cDireccion" class="form-control" required maxlength="150" placeholder="Calle, número, comuna, ciudad">
+
+            <div id="errorCheckout" class="text-danger small mt-2"></div>
+            <button type="submit" class="btn btn-info w-100 mt-3" id="btnConfirmar">Confirmar pedido</button>
+          </form>
+
+          <!-- Paso 2: pedido listo -->
+          <div id="pedidoListo" class="text-center d-none">
+            <div class="fs-1">✅</div>
+            <h5 class="mt-2">¡Pedido recibido!</h5>
+            <p class="text-secondary mb-1">Tu código de pedido es</p>
+            <p id="codigoPedido" class="codigo"></p>
+            <p class="text-secondary small">Guárdalo para revisar el estado en "Mi pedido".</p>
+            <button class="btn btn-outline-info" data-bs-dismiss="modal">Seguir comprando</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seguimiento de pedido -->
+  <div class="modal fade" id="modalSeguimiento" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Revisar mi pedido</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formSeguimiento" class="d-flex flex-column gap-2">
+            <input id="sCodigo" class="form-control" placeholder="Código (ej: LZ-4F9A2C)" required>
+            <input id="sEmail" type="email" class="form-control" placeholder="Correo usado en la compra" required>
+            <button class="btn btn-info">Buscar</button>
+          </form>
+          <div id="resultadoSeguimiento" class="mt-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="tienda.js"></script>
+</body>
+</html>
