@@ -162,22 +162,23 @@ COMMIT;
 
 Consulta nuevamente para confirmar que el total vuelve a **$185.000 CLP**. Para probar la validación del período, usa la misma fecha en ambos campos. El panel debe mostrar un mensaje de error. Para demostrar los triggers, utiliza las pruebas de auditoría del SQL, que revierten el cambio de stock al finalizar.
 
-## 6. Guía de pruebas para la defensa según la rúbrica
+## 6. Validar el funcionamiento del proyecto
 
-Antes de exponer, deja abierta la tienda, el panel, MongoDB Compass y SQL Developer. Usa el esquema Oracle y la base MongoDB de demostración de los pasos 2 y 3. En SQL Developer habilita la salida con `SET SERVEROUTPUT ON`. Para repetir un bloque del archivo SQL, selecciónalo desde `DECLARE` o `BEGIN` hasta la línea con `/` y presiona **F5**.
+Las pruebas se realizan con el esquema Oracle y la base MongoDB de demostración configurados en los pasos 2 y 3. En SQL Developer, habilite la salida con `SET SERVEROUTPUT ON`. Para ejecutar un bloque del [script SQL](sql/LENZGAMES_TRANSVERSAL.sql), seleccione desde `DECLARE` o `BEGIN` hasta la línea con `/` y pulse **F5**.
 
-| Si te piden demostrar… | Qué debes ejecutar o abrir | Qué debes mostrar y explicar |
+| Componente | Procedimiento | Resultado esperado |
 | --- | --- | --- |
-| **IE1.1.1 · RECORD y VARRAY** | En el SQL, busca **Ahora uniremos RECORD y VARRAY**. Prueba primero con el ID `2` y luego cambia a `1` solo en la hoja de consulta. | Con el ID `2` se muestra **Mundo Lunar** sin alertas. Con el ID `1` se muestra **Isla Perdida** con alerta de stock bajo. El `RECORD` reúne nombre, stock y mínimo. El `VARRAY` guarda hasta dos alertas. |
-| **IE1.2.1 · Cursores y bucles anidados** | Busca **Agregamos los ingresos totales de cada categoría y el total general de la tienda** y ejecuta ese bloque. | `c_categorias` recorre las categorías sin parámetros. `c_videojuegos` recibe el ID de cada categoría y obtiene sus juegos y ventas. La salida agrupa los juegos y suma **$140.000** para Aventura, **$45.000** para Deportes y **$185.000** en total, con los datos iniciales. |
-| **IE1.3.1 · Excepciones** | Busca **Consultamos un videojuego y guardamos sus datos en un RECORD**. Ejecuta el bloque con `v_id_videojuego := 99` y luego con `0`. Ejecuta también la prueba de período inválido de abajo. | Con `99`, Oracle genera la excepción predefinida `NO_DATA_FOUND` y el bloque muestra que el juego no existe. Con `0`, el código lanza su propia excepción `e_id_invalido`. El package rechaza el período invertido con `ORA-20042`. |
-| **IE2.1.1, IE2.1.2 e IE2.2.1 · Procedimientos, funciones y package** | Ejecuta las consultas de abajo y luego repite el reporte desde **Ingresos Oracle** del panel. | La función devuelve un monto, el procedimiento imprime el resumen y el package permite reutilizar el reporte. Muestra cómo el endpoint llama a `pkg_reportes_tienda.abrir_resumen_periodo` desde [reportes-oracle.js](LenzGames/reportes-oracle.js). |
-| **IE2.3.1 · Triggers** | En el SQL, busca **Pruebas de la transversal** y ejecuta el bloque `DECLARE` que empieza declarando `v_auditorias_fila`. | En el esquema de ejemplo se esperan **2 auditorías de fila y 1 de sentencia**. El primer trigger registra cada videojuego modificado. El segundo registra un solo evento por `UPDATE`. El bloque revierte los cambios al finalizar. |
-| **IE3.2.1 · Modelo NoSQL** | Abre **videojuegos**, **carritos** y **pedidos** en Compass. Usa el pedido ficticio del paso 4 para ver documentos en las colecciones de la tienda. | Muestra un videojuego con `historial_precio`. Explica por qué un documento puede agrupar los campos del juego y sus cambios de precio, y en qué casos conviene el modelo relacional de Oracle. |
-| **IE3.3.1 · CRUD** | Sigue el **paso 4** con el juego `Prueba Transversal`. | Crea a **$10.000**, lee en Compass, actualiza a **$12.000** y muestra **$10.000** en el historial. Elimina el juego de prueba y repite el filtro para comprobar que desapareció. |
-| **Defensa · IE1.4.1, IE2.4.1 e IE3.1.1** | Explica primero el problema de negocio. Después muestra el CRUD, ejecuta una prueba PL/SQL y abre el reporte de Oracle en el panel. | Une cada prueba con su propósito: administrar el catálogo, generar ingresos por categoría y auditar el stock. Compara documentos con tablas relacionadas, explica la reutilización del package y plantea como mejora vincular los pedidos web con las ventas de Oracle. |
+| `RECORD` y `VARRAY` · IE1.1.1 | Ejecute el bloque **Ahora uniremos RECORD y VARRAY**. Repita la prueba en la hoja de consulta con el ID `1` en lugar del `2`. | Mundo Lunar (ID `2`) aparece sin alertas e Isla Perdida (ID `1`) genera una alerta de stock bajo. El `RECORD` agrupa nombre, stock y mínimo, y el `VARRAY` admite hasta dos alertas. |
+| Cursores y bucles anidados · IE1.2.1 | Ejecute el bloque **Agregamos los ingresos totales de cada categoría y el total general de la tienda**. | `c_categorias` recorre las categorías sin parámetros y `c_videojuegos` recibe el ID de cada categoría. Con los datos iniciales, el resultado es **$140.000** para Aventura, **$45.000** para Deportes y **$185.000 CLP** en total. |
+| Excepciones · IE1.3.1 | Ejecute el bloque **Consultamos un videojuego y guardamos sus datos en un RECORD** con `v_id_videojuego := 99` y repítalo con `0`. | El ID `99` activa `NO_DATA_FOUND` y se informa que el videojuego no existe. El ID `0` activa la excepción de negocio `e_id_invalido`. |
+| Funciones, procedimientos y package · IE2.1.1, IE2.1.2, IE2.2.1 e IE2.4.1 | Ejecute las consultas Oracle indicadas más abajo y consulte el mismo período en **Ingresos Oracle** del panel. | La función devuelve un monto y el procedimiento muestra el desglose. El panel obtiene los datos mediante `pkg_reportes_tienda.abrir_resumen_periodo`, llamado desde [reportes-oracle.js](LenzGames/reportes-oracle.js). |
+| Triggers · IE2.3.1 | En **Pruebas de la transversal**, ejecute el bloque `DECLARE` que empieza declarando `v_auditorias_fila`. | Se generan **2 auditorías de fila y 1 de sentencia**. Un trigger registra cada videojuego modificado y el otro registra una vez la instrucción `UPDATE`. El bloque revierte el cambio de stock al finalizar. |
+| Modelo documental · IE3.2.1 | Consulte `videojuegos`, `carritos` y `pedidos` en Compass. Para generar un pedido de ejemplo, siga el paso 4. | Cada documento de videojuego agrupa su información y el `historial_precio`. Los carritos y los pedidos se almacenan en sus propias colecciones. |
+| CRUD en MongoDB · IE3.3.1 | Siga el paso 4 con el juego temporal `Prueba Transversal`. | El documento aparece en Compass al crearlo. Al cambiar el precio de **$10.000 a $12.000**, el historial conserva el valor anterior. Tras eliminarlo, el filtro deja de devolver el documento. |
 
-### Consultas rápidas para mostrar en Oracle
+MongoDB permite consultar los detalles y el historial de cada videojuego en un mismo documento. Oracle relaciona las ventas con sus categorías y conserva la auditoría de stock. Una mejora futura es vincular los pedidos web con las ventas de Oracle para consolidar los ingresos. Esta distribución responde a las necesidades del catálogo y del reporte de ventas (IE1.4.1 e IE3.1.1).
+
+### Consultas de verificación en Oracle
 
 Con los datos iniciales, las dos primeras consultas devuelven **$140.000** y **$185.000 CLP**. El procedimiento muestra el desglose de septiembre por categoría.
 
@@ -193,7 +194,7 @@ END;
 /
 ```
 
-Ejecuta el siguiente bloque por separado si te piden provocar el error de negocio. La salida esperada es `ORA-20042`.
+La validación del rango de fechas se comprueba por separado con el siguiente bloque. Se espera el error `ORA-20042` porque la fecha de término es anterior a la fecha de inicio.
 
 ```sql
 BEGIN
@@ -205,7 +206,7 @@ END;
 /
 ```
 
-Si te piden comprobar la conexión en vivo, sigue la prueba del paso 5. Muestra el cambio de **$185.000 a $187.000 CLP**, restaura el precio y confirma el total inicial.
+La prueba de integración del paso 5 permite comprobar que el panel refleja el cambio en Oracle. El total pasa de **$185.000 a $187.000 CLP** al actualizar el precio de ejemplo y vuelve a su valor inicial al restaurarlo.
 
 ## Si algo falla
 
