@@ -1,6 +1,6 @@
 # LENZ Games · Evaluación Final Transversal
 
-Tienda de videojuegos desarrollada para BDY1103, Taller de Base de Datos. MongoDB guarda el catálogo, los carritos y los pedidos de la tienda. Oracle guarda las ventas del modelo relacional y ejecuta el reporte de ingresos y la auditoría de stock. El panel de administración consulta ambos motores a través de Node.js y Express. Cada motor trabaja con sus propios datos de ejemplo.
+Tienda de videojuegos. MongoDB guarda el catálogo, los carritos y los pedidos de la tienda. Oracle guarda las ventas del modelo relacional y ejecuta el reporte de ingresos y la auditoría de stock. El panel de administración consulta ambos motores a través de Node.js y Express. Cada motor trabaja con sus propios datos de ejemplo.
 
 ## Archivos de la entrega
 
