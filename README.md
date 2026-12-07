@@ -162,22 +162,6 @@ COMMIT;
 
 Consulta nuevamente para confirmar que el total vuelve a **$185.000 CLP**. Para probar la validación del período, usa la misma fecha en ambos campos. El panel debe mostrar un mensaje de error. Para demostrar los triggers, utiliza las pruebas de auditoría del SQL, que revierten el cambio de stock al finalizar.
 
-## 6. Validar el funcionamiento del proyecto
-
-Las pruebas se realizan con el esquema Oracle y la base MongoDB de demostración configurados en los pasos 2 y 3. En SQL Developer, habilite la salida con `SET SERVEROUTPUT ON`. Para ejecutar un bloque del [script SQL](sql/LENZGAMES_TRANSVERSAL.sql), seleccione desde `DECLARE` o `BEGIN` hasta la línea con `/` y pulse **F5**.
-
-| Componente | Procedimiento | Resultado esperado |
-| --- | --- | --- |
-| `RECORD` y `VARRAY` · IE1.1.1 | Ejecute el bloque **Ahora uniremos RECORD y VARRAY**. Repita la prueba en la hoja de consulta con el ID `1` en lugar del `2`. | Mundo Lunar (ID `2`) aparece sin alertas e Isla Perdida (ID `1`) genera una alerta de stock bajo. El `RECORD` agrupa nombre, stock y mínimo, y el `VARRAY` admite hasta dos alertas. |
-| Cursores y bucles anidados · IE1.2.1 | Ejecute el bloque **Agregamos los ingresos totales de cada categoría y el total general de la tienda**. | `c_categorias` recorre las categorías sin parámetros y `c_videojuegos` recibe el ID de cada categoría. Con los datos iniciales, el resultado es **$140.000** para Aventura, **$45.000** para Deportes y **$185.000 CLP** en total. |
-| Excepciones · IE1.3.1 | Ejecute el bloque **Consultamos un videojuego y guardamos sus datos en un RECORD** con `v_id_videojuego := 99` y repítalo con `0`. | El ID `99` activa `NO_DATA_FOUND` y se informa que el videojuego no existe. El ID `0` activa la excepción de negocio `e_id_invalido`. |
-| Funciones, procedimientos y package · IE2.1.1, IE2.1.2, IE2.2.1 e IE2.4.1 | Ejecute las consultas Oracle indicadas más abajo y consulte el mismo período en **Ingresos Oracle** del panel. | La función devuelve un monto y el procedimiento muestra el desglose. El panel obtiene los datos mediante `pkg_reportes_tienda.abrir_resumen_periodo`, llamado desde [reportes-oracle.js](LenzGames/reportes-oracle.js). |
-| Triggers · IE2.3.1 | En **Pruebas de la transversal**, ejecute el bloque `DECLARE` que empieza declarando `v_auditorias_fila`. | Se generan **2 auditorías de fila y 1 de sentencia**. Un trigger registra cada videojuego modificado y el otro registra una vez la instrucción `UPDATE`. El bloque revierte el cambio de stock al finalizar. |
-| Modelo documental · IE3.2.1 | Consulte `videojuegos`, `carritos` y `pedidos` en Compass. Para generar un pedido de ejemplo, siga el paso 4. | Cada documento de videojuego agrupa su información y el `historial_precio`. Los carritos y los pedidos se almacenan en sus propias colecciones. |
-| CRUD en MongoDB · IE3.3.1 | Siga el paso 4 con el juego temporal `Prueba Transversal`. | El documento aparece en Compass al crearlo. Al cambiar el precio de **$10.000 a $12.000**, el historial conserva el valor anterior. Tras eliminarlo, el filtro deja de devolver el documento. |
-
-MongoDB permite consultar los detalles y el historial de cada videojuego en un mismo documento. Oracle relaciona las ventas con sus categorías y conserva la auditoría de stock. Una mejora futura es vincular los pedidos web con las ventas de Oracle para consolidar los ingresos. Esta distribución responde a las necesidades del catálogo y del reporte de ventas (IE1.4.1 e IE3.1.1).
-
 ### Consultas de verificación en Oracle
 
 Con los datos iniciales, las dos primeras consultas devuelven **$140.000** y **$185.000 CLP**. El procedimiento muestra el desglose de septiembre por categoría.
