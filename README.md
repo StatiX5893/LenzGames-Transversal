@@ -162,6 +162,51 @@ COMMIT;
 
 Consulta nuevamente para confirmar que el total vuelve a **$185.000 CLP**. Para probar la validación del período, usa la misma fecha en ambos campos. El panel debe mostrar un mensaje de error. Para demostrar los triggers, utiliza las pruebas de auditoría del SQL, que revierten el cambio de stock al finalizar.
 
+## 6. Guía de pruebas para la defensa según la rúbrica
+
+Antes de exponer, deja abierta la tienda, el panel, MongoDB Compass y SQL Developer. Usa el esquema Oracle y la base MongoDB de demostración de los pasos 2 y 3. En SQL Developer habilita la salida con `SET SERVEROUTPUT ON`. Para repetir un bloque del archivo SQL, selecciónalo desde `DECLARE` o `BEGIN` hasta la línea con `/` y presiona **F5**.
+
+| Si te piden demostrar… | Qué debes ejecutar o abrir | Qué debes mostrar y explicar |
+| --- | --- | --- |
+| **IE1.1.1 · RECORD y VARRAY** | En el SQL, busca **Ahora uniremos RECORD y VARRAY**. Prueba primero con el ID `2` y luego cambia a `1` solo en la hoja de consulta. | Con el ID `2` se muestra **Mundo Lunar** sin alertas. Con el ID `1` se muestra **Isla Perdida** con alerta de stock bajo. El `RECORD` reúne nombre, stock y mínimo. El `VARRAY` guarda hasta dos alertas. |
+| **IE1.2.1 · Cursores y bucles anidados** | Busca **Agregamos los ingresos totales de cada categoría y el total general de la tienda** y ejecuta ese bloque. | `c_categorias` recorre las categorías sin parámetros. `c_videojuegos` recibe el ID de cada categoría y obtiene sus juegos y ventas. La salida agrupa los juegos y suma **$140.000** para Aventura, **$45.000** para Deportes y **$185.000** en total, con los datos iniciales. |
+| **IE1.3.1 · Excepciones** | Busca **Consultamos un videojuego y guardamos sus datos en un RECORD**. Ejecuta el bloque con `v_id_videojuego := 99` y luego con `0`. Ejecuta también la prueba de período inválido de abajo. | Con `99`, Oracle genera la excepción predefinida `NO_DATA_FOUND` y el bloque muestra que el juego no existe. Con `0`, el código lanza su propia excepción `e_id_invalido`. El package rechaza el período invertido con `ORA-20042`. |
+| **IE2.1.1, IE2.1.2 e IE2.2.1 · Procedimientos, funciones y package** | Ejecuta las consultas de abajo y luego repite el reporte desde **Ingresos Oracle** del panel. | La función devuelve un monto, el procedimiento imprime el resumen y el package permite reutilizar el reporte. Muestra cómo el endpoint llama a `pkg_reportes_tienda.abrir_resumen_periodo` desde [reportes-oracle.js](LenzGames/reportes-oracle.js). |
+| **IE2.3.1 · Triggers** | En el SQL, busca **Pruebas de la transversal** y ejecuta el bloque `DECLARE` que empieza declarando `v_auditorias_fila`. | En el esquema de ejemplo se esperan **2 auditorías de fila y 1 de sentencia**. El primer trigger registra cada videojuego modificado. El segundo registra un solo evento por `UPDATE`. El bloque revierte los cambios al finalizar. |
+| **IE3.2.1 · Modelo NoSQL** | Abre **videojuegos**, **carritos** y **pedidos** en Compass. Usa el pedido ficticio del paso 4 para ver documentos en las colecciones de la tienda. | Muestra un videojuego con `historial_precio`. Explica por qué un documento puede agrupar los campos del juego y sus cambios de precio, y en qué casos conviene el modelo relacional de Oracle. |
+| **IE3.3.1 · CRUD** | Sigue el **paso 4** con el juego `Prueba Transversal`. | Crea a **$10.000**, lee en Compass, actualiza a **$12.000** y muestra **$10.000** en el historial. Elimina el juego de prueba y repite el filtro para comprobar que desapareció. |
+| **Defensa · IE1.4.1, IE2.4.1 e IE3.1.1** | Explica primero el problema de negocio. Después muestra el CRUD, ejecuta una prueba PL/SQL y abre el reporte de Oracle en el panel. | Une cada prueba con su propósito: administrar el catálogo, generar ingresos por categoría y auditar el stock. Compara documentos con tablas relacionadas, explica la reutilización del package y plantea como mejora vincular los pedidos web con las ventas de Oracle. |
+
+### Consultas rápidas para mostrar en Oracle
+
+Con los datos iniciales, las dos primeras consultas devuelven **$140.000** y **$185.000 CLP**. El procedimiento muestra el desglose de septiembre por categoría.
+
+```sql
+SET SERVEROUTPUT ON
+
+SELECT fn_ingresos_categoria(1) AS ingresos_aventura FROM dual;
+SELECT pkg_reportes_tienda.ingresos_totales() AS total_tienda FROM dual;
+
+BEGIN
+    sp_resumen_ingresos_periodo(DATE '2026-09-01', DATE '2026-10-01');
+END;
+/
+```
+
+Ejecuta el siguiente bloque por separado si te piden provocar el error de negocio. La salida esperada es `ORA-20042`.
+
+```sql
+BEGIN
+    pkg_reportes_tienda.mostrar_resumen_periodo(
+        DATE '2026-10-01',
+        DATE '2026-09-01'
+    );
+END;
+/
+```
+
+Si te piden comprobar la conexión en vivo, sigue la prueba del paso 5. Muestra el cambio de **$185.000 a $187.000 CLP**, restaura el precio y confirma el total inicial.
+
 ## Si algo falla
 
 | Síntoma | Qué revisar |
