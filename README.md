@@ -6,9 +6,8 @@ Tienda de videojuegos desarrollada para BDY1103, Taller de Base de Datos. MongoD
 
 | Ruta | Contenido |
 | --- | --- |
-| [docs/LENZ_Games_Informe_Original_con_Anexo_Transversal.docx](docs/LENZ_Games_Informe_Original_con_Anexo_Transversal.docx) | Informe final con el anexo transversal y las evidencias originales. |
+| [docs/LENZ_Games_Informe_Transversal.docx](docs/LENZ_Games_Informe_Transversal.docx) | Informe final con el anexo transversal y las evidencias originales. |
 | [docs/LENZ_Games_Presentacion_Transversal.pptx](docs/LENZ_Games_Presentacion_Transversal.pptx) | Presentación final con notas para la exposición. |
-| [docs/LENZ_Games_Informe_Evaluacion3.docx](docs/LENZ_Games_Informe_Evaluacion3.docx) | Informe de la Evaluación 3, como antecedente. |
 | [sql/LENZGAMES_TRANSVERSAL.sql](sql/LENZGAMES_TRANSVERSAL.sql) | Instalación de Oracle, datos de ejemplo, código PL/SQL y pruebas. |
 | [LenzGamesNOSQL/](LenzGamesNOSQL/) | Aplicación web, modelos de MongoDB, datos iniciales y conexión a Oracle. |
 
